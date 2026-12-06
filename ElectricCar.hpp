@@ -1,16 +1,20 @@
-#include "ElectricEngine.hpp"
+#ifndef ELECTRIC_CAR_HPP
+#define ELECTRIC_CAR_HPP
 
-class ElectricCar
+#include "ElectricEngine.hpp"
+#include "Car.hpp"
+
+class ElectricCar : virtual public Car
 {
 public:
     ElectricCar(ElectricEngine* engine);
-    ~ElectricCar();
-    void turnLeft();
-    void turnRight();
-    void brake();
-    void accelerate(int speed);
-    void charge();
+    virtual ~ElectricCar();
 
+    void refill() override { charge(); }
+    
+private:
+    void charge();
     ElectricEngine* engine_;
 };
 
+#endif // ELECTRIC_CAR_HPP

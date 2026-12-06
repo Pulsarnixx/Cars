@@ -1,19 +1,21 @@
+#ifndef HYBRID_CAR_HPP
+#define HYBRID_CAR_HPP
+
 #include "ElectricEngine.hpp"
 #include "PetrolEngine.hpp"
 
-class HybridCar
+#include "ElectricCar.hpp"
+#include "PetrolCar.hpp"
+
+class HybridCar : public PetrolCar,
+                  public ElectricCar
+                  
 {
 public:
     HybridCar(PetrolEngine* petrolEng, ElectricEngine* electricEng);
     ~HybridCar();
-    void turnLeft();
-    void turnRight();
-    void brake();
-    void accelerate(int speed);
-    void charge();
-    void refuel();
 
-    PetrolEngine* petrolEngine_;
-    ElectricEngine* electricEngine_;
+    void refill() override;
 };
 
+#endif // HYBRID_CAR_HPP

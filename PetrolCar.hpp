@@ -1,16 +1,20 @@
-#include "PetrolEngine.hpp"
+#ifndef PETROL_CAR_HPP
+#define PETROL_CAR_HPP
 
-class PetrolCar
+#include "PetrolEngine.hpp"
+#include "Car.hpp"
+
+class PetrolCar : virtual public Car
 {
 public:
     PetrolCar(PetrolEngine* engine);
-    ~PetrolCar();
-    void turnLeft();
-    void turnRight();
-    void brake();
-    void accelerate(int speed);
-    void refuel();
+    virtual ~PetrolCar();
 
+    void refill() override { refuel(); }
+    
+private:
+    void refuel();
     PetrolEngine* engine_;
 };
 
+#endif // PETROL_CAR_HPP
